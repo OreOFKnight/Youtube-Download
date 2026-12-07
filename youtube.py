@@ -1,15 +1,17 @@
-from pytubefix import YouTube # importando a biblioteca de download do youtube
+from pytubefix import YouTube
 from pytubefix.cli import on_progress
 
-try: # faco ele tentar pq pode quebrar o codigo
+try:
+    # Solicita a URL e inicializa o objeto do YouTube
+    url = input("Digite a URL do vídeo: ")
+    yt = YouTube(url, on_progress_callback=on_progress)
 
-    url = input("digite a url do video: ") # pego a url da pessoa
+    print(yt.title)
 
-    yt = YouTube(url, on_progress_callback = on_progress) # pega as informacoes do video
-    print(yt.title) # printa o titulo do video
+    # Seleciona e baixa o vídeo na maior resolução disponível
+    ys = yt.streams.get_highest_resolution()
+    ys.download()
 
-    ys = yt.streams.get_highest_resolution() # pega o video com maior resolucao
-    ys.download() # baixa o video
-
-except: # caso der erro ao baixar
-    print("erro ao baixar o video")
+except Exception as erro:
+    # Trata possíveis erros durante a obtenção ou download do vídeo
+    print(f"Erro ao baixar o vídeo: {erro}")
